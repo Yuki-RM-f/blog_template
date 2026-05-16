@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | Personal Website Template</title>
+    <meta name="description" content="A reusable personal website and digital-self chat template. Replace the placeholders with your own public profile, projects, and contact links.">
+    <meta name="keywords" content="personal website, digital self, portfolio template, AI chat, homepage, projects">
+    <meta name="author" content="Your Name">
+    <meta property="og:title" content="Your Name | Personal Website Template">
+    <meta property="og:description" content="A template for a personal homepage with an optional digital-self chat backend.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(15, 23, 42, 0.8);
+            --bg-card-hover: rgba(30, 41, 59, 0.9);
+            --border-card: rgba(56, 189, 248, 0.15);
+            --border-glow: rgba(56, 189, 248, 0.4);
+            --accent: #38bdf8;
+            --accent-secondary: #22d3ee;
+            --accent-gradient: linear-gradient(135deg, #38bdf8, #22d3ee);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --nav-height: 64px;
+            --section-padding: 100px 0;
+            --container-width: 1200px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent-secondary);
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Background Particles ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== Navigation ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: rgba(10, 15, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-card);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 15, 26, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .nav-logo {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-logo .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: var(--accent);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 1px;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            padding: var(--nav-height) 0 132px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--border-card);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-typewriter {
+            font-family: var(--font-mono);
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            min-height: 2em;
+        }
+
+        .hero-typewriter .typed-cursor {
+            color: var(--accent);
+            animation: blink 1s step-end infinite;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.3);
+            color: var(--bg-primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-glow);
+        }
+
+        .btn-outline:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            color: var(--text-primary);
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-mouse {
+            width: 24px;
+            height: 36px;
+            border: 2px solid var(--text-muted);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-mouse::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: scroll-down 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-down {
+            0% { opacity: 1; top: 6px; }
+            100% { opacity: 0; top: 20px; }
+        }
+
+        /* ===== Section Common ===== */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+            margin: 0 auto;
+        }
+
+        /* ===== About Section ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .about-text .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .about-tags span {
+            padding: 4px 14px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-family: var(--font-mono);
+        }
+
+        .about-photo {
+            position: relative;
+        }
+
+        .about-photo .photo-frame {
+            width: 280px;
+            height: 340px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--border-card);
+            position: relative;
+            background: var(--bg-secondary);
+        }
+
+        .about-photo .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: var(--accent-gradient);
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .about-chat-showcase {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .about-chat-panel,
+        .about-chat-console {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(9, 14, 28, 0.92));
+            border: 1px solid var(--border-card);
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(2, 8, 23, 0.35);
+        }
+
+        .about-chat-panel::before,
+        .about-chat-console::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.12), transparent 45%);
+            pointer-events: none;
+        }
+
+        .about-chat-panel {
+            padding: 28px;
+        }
+
+        .chat-panel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(34, 211, 238, 0.18);
+            background: rgba(34, 211, 238, 0.08);
+            color: var(--accent-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .chat-panel-badge .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.12);
+        }
+
+        .about-chat-panel h3 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .about-chat-panel p {
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .chat-panel-highlights {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .chat-panel-highlight {
+            padding: 14px 16px;
+            background: rgba(56, 189, 248, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            border-radius: 14px;
+        }
+
+        .chat-panel-highlight strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+        }
+
+        .chat-panel-highlight span {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .chat-panel-note {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+            padding-top: 18px;
+        }
+
+        .about-chat-console {
+            display: flex;
+            flex-direction: column;
+            min-height: 620px;
+        }
+
+        .chat-console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+            background: rgba(8, 13, 25, 0.45);
+        }
+
+        .chat-console-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .chat-console-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.08));
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-secondary);
+            font-size: 1.15rem;
+        }
+
+        .chat-console-title h4 {
+            font-size: 1.05rem;
+            margin-bottom: 2px;
+        }
+
+        .chat-console-title p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .chat-console-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+        }
+
+        .chat-console-status i {
+            color: #22c55e;
+        }
+
+        .chat-console-body {
+            padding: 22px 24px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .chat-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .chat-guide-card {
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+        }
+
+        .chat-guide-card .label {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+        }
+
+        .chat-guide-card p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        .chat-example-box {
+            padding: 18px;
+            background: rgba(56, 189, 248, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            border-radius: 18px;
+        }
+
+        .chat-example-box h5 {
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+        }
+
+        .chat-example-box p {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            margin-bottom: 14px;
+        }
+
+        .chat-example-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chat-example-chip {
+            border: 1px solid rgba(34, 211, 238, 0.16);
+            background: rgba(15, 23, 42, 0.82);
+            color: var(--text-primary);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-example-chip:hover {
+            transform: translateY(-2px);
+            border-color: rgba(34, 211, 238, 0.34);
+            color: var(--accent-secondary);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.32);
+        }
+
+        .chat-messages {
+            flex: 1;
+            min-height: 220px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.18);
+            border-radius: 999px;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .chat-message-icon {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.92rem;
+        }
+
+        .chat-message.assistant .chat-message-icon {
+            background: rgba(34, 211, 238, 0.12);
+            color: var(--accent-secondary);
+            border: 1px solid rgba(34, 211, 238, 0.18);
+        }
+
+        .chat-message.user .chat-message-icon {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+        }
+
+        .chat-message-bubble {
+            max-width: min(82%, 620px);
+            padding: 14px 16px;
+            border-radius: 18px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            font-size: 0.92rem;
+        }
+
+        .chat-message.assistant .chat-message-bubble {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            color: var(--text-secondary);
+        }
+
+        .chat-message.user .chat-message-bubble {
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(56, 189, 248, 0.2));
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            color: var(--text-primary);
+        }
+
+        .chat-message.error .chat-message-bubble {
+            border-color: rgba(248, 113, 113, 0.32);
+            background: rgba(127, 29, 29, 0.18);
+            color: #fecaca;
+        }
+
+        .chat-typing {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chat-typing span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-secondary);
+            opacity: 0.5;
+            animation: typing-bounce 1s infinite ease-in-out;
+        }
+
+        .chat-typing span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .chat-typing span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes typing-bounce {
+            0%, 80%, 100% {
+                transform: translateY(0);
+                opacity: 0.45;
+            }
+            40% {
+                transform: translateY(-4px);
+                opacity: 1;
+            }
+        }
+
+        .chat-input-form {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 12px;
+            padding: 18px 24px 24px;
+            border-top: 1px solid rgba(56, 189, 248, 0.08);
+            background: rgba(8, 13, 25, 0.45);
+        }
+
+        .chat-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.14);
+            background: rgba(15, 23, 42, 0.88);
+        }
+
+        .chat-input-wrap i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .chat-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            padding: 16px 0;
+            font-family: var(--font-sans);
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .chat-send-btn {
+            border: none;
+            border-radius: 16px;
+            padding: 0 20px;
+            min-width: 120px;
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.24);
+        }
+
+        .chat-send-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .chat-input-footnote {
+            grid-column: 1 / -1;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+        }
+
+        .stat-item .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== Projects Section ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(56, 189, 248, 0.05);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .project-links a {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .project-links a:hover {
+            color: var(--accent);
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .project-card .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .project-card .project-desc p {
+            margin-bottom: 8px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .project-tags span {
+            padding: 3px 10px;
+            background: rgba(56, 189, 248, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-family: var(--font-mono);
+        }
+
+        .project-difficulty {
+            border-top: 1px solid var(--border-card);
+            padding-top: 16px;
+        }
+
+        .difficulty-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .difficulty-toggle:hover {
+            color: var(--accent);
+        }
+
+        .difficulty-toggle i {
+            transition: var(--transition);
+            font-size: 0.75rem;
+        }
+
+        .difficulty-toggle.active i {
+            transform: rotate(180deg);
+        }
+
+        .difficulty-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .difficulty-content.show {
+            max-height: 300px;
+        }
+
+        .difficulty-content .inner {
+            padding-top: 12px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .difficulty-content strong {
+            color: var(--accent);
+        }
+
+        /* ===== Skills Section ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 32px;
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            border-color: var(--border-glow);
+        }
+
+        .skill-category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .skill-category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .skill-item {
+            margin-bottom: 18px;
+        }
+
+        .skill-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .skill-name {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+        }
+
+        .skill-percent {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-family: var(--font-mono);
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(56, 189, 248, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== Contact Section ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-info > p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-link-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .contact-link-item:hover {
+            border-color: var(--border-glow);
+            background: var(--bg-card-hover);
+            transform: translateX(4px);
+            color: var(--text-primary);
+        }
+
+        .contact-link-item i {
+            font-size: 1.3rem;
+            color: var(--accent);
+            width: 24px;
+            text-align: center;
+        }
+
+        .contact-link-item .link-info .link-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-link-item .link-info .link-value {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .contact-form h3 {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.3);
+        }
+
+        .form-submit:disabled {
+            cursor: not-allowed;
+            opacity: 0.72;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-status {
+            min-height: 22px;
+            margin-top: 12px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .form-status.success {
+            color: #22c55e;
+        }
+
+        .form-status.error {
+            color: #f87171;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-card);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-text .heart {
+            color: #ef4444;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== Scroll Animations ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== Back to Top ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ===== Mobile Responsive ===== */
+        @media (max-width: 1024px) {
+            .about-chat-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 60px 0;
+                --nav-height: 56px;
+            }
+
+            .hero {
+                padding-bottom: 112px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--bg-secondary);
+                flex-direction: column;
+                justify-content: center;
+                padding: 32px;
+                gap: 4px;
+                border-left: 1px solid var(--border-card);
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                padding: 14px 20px;
+                width: 100%;
+            }
+
+            .mobile-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+
+            .mobile-overlay.active {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .chat-guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-photo {
+                order: -1;
+                display: flex;
+                justify-content: center;
+            }
+
+            .about-photo .photo-frame {
+                width: 220px;
+                height: 270px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-scroll-hint {
+                bottom: 24px;
+                gap: 6px;
+                font-size: 0.75rem;
+            }
+
+            .scroll-mouse {
+                width: 22px;
+                height: 32px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+
+            .chat-console-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .chat-message-bubble {
+                max-width: 100%;
+            }
+
+            .chat-input-form {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-send-btn {
+                min-height: 52px;
+            }
+
+            .stat-item .stat-number {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .project-card {
+                padding: 24px;
+            }
+
+            .skill-category {
+                padding: 24px;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+
+            .about-chat-panel,
+            .about-chat-console {
+                border-radius: 18px;
+            }
+
+            .chat-example-chips {
+                gap: 8px;
+            }
+
+            .chat-example-chip {
+                width: 100%;
+                border-radius: 14px;
+                text-align: left;
+            }
+
+            .back-to-top {
+                display: none;
+            }
+        }
+
+        @media (max-height: 760px) {
+            .hero {
+                padding-bottom: 88px;
+            }
+
+            .hero-scroll-hint {
+                bottom: 20px;
+                font-size: 0.72rem;
+            }
+
+            .scroll-mouse {
+                width: 20px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">&lt;YourName /&gt;<span class="cursor"></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link">关于我</a></li>
+                <li><a href="#projects" class="nav-link">项目经历</a></li>
+                <li><a href="#skills" class="nav-link">技术栈</a></li>
+                <li><a href="#contact" class="nav-link">联系方式</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="dot"></div>
+                <span>xx方向 / xx硕士研究生</span>
+            </div>
+            <h1>
+                你好，我是<br>
+                <span class="gradient-text">Your Name</span>
+            </h1>
+            <div class="hero-typewriter">
+                <span id="typewriter"></span><span class="typed-cursor">|</span>
+            </div>
+            <p class="hero-desc">
+                这是一个可复用的个人网站模板。你可以替换这里的介绍、项目、联系方式和数字分身资料，让它成为自己的主页。
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> 查看项目
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> 联系我
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <div class="scroll-mouse"></div>
+            <span>向下滚动</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">// About Me</div>
+                <h2 class="section-title">关于我</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h3>关注算法落地与业务价值，<br>也愿意把复杂问题讲清楚</h3>
+                    <p>
+                        把这里改成你的<span class="highlight">公开身份介绍</span>，例如当前职业、学习方向、所在城市或你希望别人第一眼了解的信息。
+                    </p>
+                    <p>
+                        第二段可以写你的<span class="highlight">项目经历、工作方法或创作方向</span>。建议只保留你愿意公开的信息，不要写手机号、私人住址、证件号或未授权的第三方信息。
+                    </p>
+                    <p>
+                        除了技术能力，我也长期在做沟通表达和跨团队协作这件事。无论是做模型、搭指标，还是推进需求方案，我更关注的是把问题拆开、快速落地，并最终产生真实价值。
+                    </p>
+                    <div class="about-tags">
+                        <span># 算法工程</span>
+                        <span># 指标建设</span>
+                        <span># 大模型</span>
+                        <span># 数据分析</span>
+                        <span># 系统科学</span>
+                        <span># 产品协同</span>
+                        <span># Python</span>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">核心实习经历</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2</div>
+                            <div class="stat-label">学历阶段</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">能力维度</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-photo reveal reveal-delay-2">
+                    <div class="photo-frame">
+                        <img src="./placeholder-profile.svg" alt="Your Name placeholder portrait" class="profile-photo">
+                    </div>
+                </div>
+            </div>
+            <div class="about-chat-showcase reveal reveal-delay-3">
+                <aside class="about-chat-panel">
+                    <div class="chat-panel-badge">
+                        <span class="status-dot"></span>
+                        <span>/myself skill</span>
+                    </div>
+                    <h3>和真实风格的 self 聊一会</h3>
+                    <p>
+                        这个对话框基于我的 <span class="highlight">/self</span> skill 搭建，会更像我本人去回答问题：直接、清楚、偏执行导向，不会故意端着，也不会硬编不确定的事。
+                    </p>
+                    <div class="chat-panel-highlights">
+                        <div class="chat-panel-highlight">
+                            <strong>你可以聊什么</strong>
+                            <span>实习经历、做事风格、职业规划、成长变化、算法和数据分析结合。</span>
+                        </div>
+                        <div class="chat-panel-highlight">
+                            <strong>回答会是什么风格</strong>
+                            <span>偏第一人称、像面对面交流，复杂问题会先拆解再给观点。</span>
+                        </div>
+                        <div class="chat-panel-highlight">
+                            <strong>适合的提问方式</strong>
+                            <span>尽量具体一点，我就能给更像人的回答，而不是泛泛模板。</span>
+                        </div>
+                    </div>
+                    <div class="chat-panel-note">
+                        提示：下面的示例问题都可以点一下，内容会直接写进输入框，你再决定要不要发送。
+                    </div>
+                </aside>
+                <div class="about-chat-console">
+                    <div class="chat-console-header">
+                        <div class="chat-console-title">
+                            <div class="chat-console-avatar">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div>
+                                <h4>Self Chat</h4>
+                                <p>Your Name / Public profile / Digital-self template</p>
+                            </div>
+                        </div>
+                        <div class="chat-console-status">
+                            <i class="fas fa-signal"></i>
+                            <span>MiniMax M2.7 via Anthropic API</span>
+                        </div>
+                    </div>
+                    <div class="chat-console-body">
+                        <div class="chat-guide-grid">
+                            <div class="chat-guide-card">
+                                <span class="label">Skill Prompt</span>
+                                <p>我会更偏向从“我是谁、我做过什么、我怎么做决定”这几个角度回答，不走那种特别空泛的官方话术。</p>
+                            </div>
+                            <div class="chat-guide-card">
+                                <span class="label">Reply Mode</span>
+                                <p>如果问题复杂，我会先拆清边界，再讲判断和做法。信息不够的时候，我会直接说不够。</p>
+                            </div>
+                        </div>
+                        <div class="chat-example-box">
+                            <h5>可以直接试试这些问题</h5>
+                            <p>点击示例后会自动写入输入框，适合快速体验这个 skill 的回答风格。</p>
+                            <div class="chat-example-chips">
+                                <button type="button" class="chat-example-chip" onclick="fillExamplePrompt('你是谁？简单介绍一下自己')">你是谁？简单介绍一下自己</button>
+                                <button type="button" class="chat-example-chip" onclick="fillExamplePrompt('你最近几段实习主要做了什么？')">你最近几段实习主要做了什么？</button>
+                                <button type="button" class="chat-example-chip" onclick="fillExamplePrompt('你做决策时一般怎么想？')">你做决策时一般怎么想？</button>
+                                <button type="button" class="chat-example-chip" onclick="fillExamplePrompt('你怎么看算法、数据分析和业务结合？')">你怎么看算法、数据分析和业务结合？</button>
+                                <button type="button" class="chat-example-chip" onclick="fillExamplePrompt('你这几年最大的变化是什么？')">你这几年最大的变化是什么？</button>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="selfMessages"></div>
+                    </div>
+                    <form class="chat-input-form" id="selfChatForm">
+                        <div class="chat-input-wrap">
+                            <i class="fas fa-pen-nib"></i>
+                            <input
+                                id="selfChatInput"
+                                class="chat-input"
+                                type="text"
+                                maxlength="300"
+                                placeholder="比如：你为什么会同时做算法和数据分析？"
+                            >
+                        </div>
+                        <button type="submit" class="chat-send-btn" id="selfSendBtn">发送问题</button>
+                        <div class="chat-input-footnote">当前页面只展示最终回复文本；如果后端未启动或 API Key 未配置，聊天框会给出明确提示。</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" style="background: rgba(15, 23, 42, 0.3);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">// Projects</div>
+                <h2 class="section-title">项目经历</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="project-links">
+                            <a href="https://github.com/yourname/project-one" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="Project One GitHub repository"><i class="fab fa-github"></i></a>
+                            <a href="#" title="Demo placeholder" aria-label="Project One demo placeholder"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <h3>Project One - Portfolio Case Study</h3>
+                    <div class="project-desc" data-markdown>Replace this card with your first public project. Describe the **audience, problem, stack, your role, and result**. Avoid private links, internal data, or unapproved third-party details.</div>
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Frontend</span>
+                        <span>Backend</span>
+                        <span>Data</span>
+                        <span>Docs</span>
+                        <span>Demo</span>
+                    </div>
+                    <div class="project-difficulty">
+                        <button class="difficulty-toggle" onclick="toggleDifficulty(this)">
+                            <i class="fas fa-chevron-down"></i>
+                            <span>Implementation and validation</span>
+                        </button>
+                        <div class="difficulty-content">
+                            <div class="inner">
+                                <strong>Implementation:</strong> Explain the core problem you solved in one or two sentences.<br>
+                                <strong>Validation:</strong> List how you verified it, such as tests, feedback, deployment, or docs.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card reveal reveal-delay-1">
+                    <div class="project-header">
+                        <div class="project-icon"><i class="fas fa-pen-ruler"></i></div>
+                        <div class="project-links">
+                            <a href="https://github.com/yourname/project-two" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="Project Two GitHub repository"><i class="fab fa-github"></i></a>
+                            <a href="#" title="Demo placeholder" aria-label="Project Two demo placeholder"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <h3>Project Two - Writing Or Design System</h3>
+                    <div class="project-desc" data-markdown>Use this card for writing, research notes, design systems, open-source packages, or learning projects. The template ships with placeholder content; replace it before publishing.</div>
+                    <div class="project-tags">
+                        <span>Research</span>
+                        <span>Writing</span>
+                        <span>Design</span>
+                        <span>Markdown</span>
+                        <span>Open Source</span>
+                        <span>Template</span>
+                    </div>
+                    <div class="project-difficulty">
+                        <button class="difficulty-toggle" onclick="toggleDifficulty(this)">
+                            <i class="fas fa-chevron-down"></i>
+                            <span>Core modules</span>
+                        </button>
+                        <div class="difficulty-content">
+                            <div class="inner">
+                                <strong>Structure:</strong> Describe the work, usage, or table of contents.<br>
+                                <strong>Value:</strong> Explain how it shows your skills, organizes knowledge, or reuses experience.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card reveal reveal-delay-2">
+                    <div class="project-header">
+                        <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="project-links">
+                            <a href="https://github.com/yourname/project-three" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="Project Three GitHub repository"><i class="fab fa-github"></i></a>
+                            <a href="#" title="Demo placeholder" aria-label="Project Three demo placeholder"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <h3>Project Three - Data Or Product Demo</h3>
+                    <div class="project-desc" data-markdown>Use this card for data analysis, product prototypes, automation tools, or business demos. Only use public data and screenshots that are safe to publish.</div>
+                    <div class="project-tags">
+                        <span>Analysis</span>
+                        <span>Dashboard</span>
+                        <span>Automation</span>
+                        <span>SQLite</span>
+                        <span>Charts</span>
+                        <span>UX</span>
+                    </div>
+                    <div class="project-difficulty">
+                        <button class="difficulty-toggle" onclick="toggleDifficulty(this)">
+                            <i class="fas fa-chevron-down"></i>
+                            <span>Workflow and presentation</span>
+                        </button>
+                        <div class="difficulty-content">
+                            <div class="inner">
+                                <strong>Workflow:</strong> Explain what a visitor can do with the project.<br>
+                                <strong>Evidence:</strong> Describe the metrics, charts, logs, or cases that show it works.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="project-card reveal reveal-delay-3">
+                    <div class="project-header">
+                        <div class="project-icon"><i class="fas fa-robot"></i></div>
+                        <div class="project-links">
+                            <a href="https://github.com/yourname/digital-self-site" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="Digital Self Site GitHub repository"><i class="fab fa-github"></i></a>
+                            <a href="#" title="Demo placeholder" aria-label="Digital Self Site demo placeholder"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <h3>Digital Self Chat Site</h3>
+                    <div class="project-desc" data-markdown>This repository is also an example project: a static personal homepage connected to a Flask chat backend that reads `.agents/skills/myself/SKILL.md` as the system prompt.</div>
+                    <div class="project-tags">
+                        <span>Flask</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>AI Chat</span>
+                        <span>Template</span>
+                    </div>
+                    <div class="project-difficulty">
+                        <button class="difficulty-toggle" onclick="toggleDifficulty(this)">
+                            <i class="fas fa-chevron-down"></i>
+                            <span>Templating and privacy boundary</span>
+                        </button>
+                        <div class="difficulty-content">
+                            <div class="inner">
+                                <strong>Templating:</strong> Real personal information should only come from the files you intentionally fill in.<br>
+                                <strong>Privacy:</strong> Run the README privacy scan before publishing to catch names, emails, old links, or private artifacts.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">// Tech Stack</div>
+                <h2 class="section-title">技术栈</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <!-- Programming Languages -->
+                <div class="skill-category reveal">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-code"></i></div>
+                        <h3>编程语言</h3>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">SQL</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Java</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="70"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">C/C++</span>
+                            <span class="skill-percent">65%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="65"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Shell / Bash</span>
+                            <span class="skill-percent">60%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="60"></div></div>
+                    </div>
+                </div>
+
+                <!-- AI & Data Analysis -->
+                <div class="skill-category reveal reveal-delay-1">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3>AI 与数据分析</h3>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">机器学习算法</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">深度学习 / NLP</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">数据可视化</span>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">特征工程</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Spark / 大数据处理</span>
+                            <span class="skill-percent">68%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="68"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="background: rgba(15, 23, 42, 0.3);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">// Contact</div>
+                <h2 class="section-title">联系方式</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>欢迎交流</h3>
+                    <p>如果你想聊算法工程、数据分析、实习经历，或者有合作与沟通机会，可以直接通过下面的方式联系我。</p>
+                    <div class="contact-links">
+                        <a href="mailto:you@example.com" class="contact-link-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="link-info">
+                                <div class="link-label">邮箱</div>
+                                <div class="link-value">you@example.com</div>
+                            </div>
+                        </a>
+                        <a href="https://github.com/yourname" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+                            <i class="fab fa-github"></i>
+                            <div class="link-info">
+                                <div class="link-label">GitHub</div>
+                                <div class="link-value">github.com/yourname</div>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+                            <i class="fab fa-linkedin"></i>
+                            <div class="link-info">
+                                <div class="link-label">LinkedIn</div>
+                                <div class="link-value">linkedin.com/in/yourname</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form reveal reveal-delay-2">
+                    <h3><i class="fas fa-paper-plane"></i> 给我留言</h3>
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">姓名</label>
+                            <input type="text" id="name" name="name" placeholder="请输入你的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" name="email" placeholder="请输入你的邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">消息</label>
+                            <textarea id="message" name="message" placeholder="请输入你想说的话..." required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane"></i> 发送消息
+                        </button>
+                        <div class="form-status" id="contactFormStatus" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    &copy; 2026 Your Name &nbsp;·&nbsp; Built with <span class="heart">&hearts;</span> and lots of coffee
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/yourname" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:you@example.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ===== Particles Background =====
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(56, 189, 248, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+                particles = Array.from({ length: count }, () => new Particle());
+            }
+
+            function drawConnections() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${0.08 * (1 - dist / 150)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                drawConnections();
+                animationId = requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => { resize(); });
+            init();
+            animate();
+        })();
+
+        // ===== Typewriter Effect =====
+        (function() {
+            const texts = [
+                '算法工程师方向',
+                '系统科学硕士研究生',
+                'Data Analyst with Product Sense',
+                'Python / SQL / Machine Learning',
+                '把算法、数据和业务连接起来'
+            ];
+            const el = document.getElementById('typewriter');
+            let textIndex = 0, charIndex = 0, isDeleting = false;
+
+            function type() {
+                const current = texts[textIndex];
+                if (isDeleting) {
+                    el.textContent = current.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    el.textContent = current.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let delay = isDeleting ? 40 : 80;
+                if (!isDeleting && charIndex === current.length) {
+                    delay = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                    delay = 500;
+                }
+                setTimeout(type, delay);
+            }
+            type();
+        })();
+
+        // ===== Navbar Scroll Effect =====
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ===== Active Nav Link =====
+        const sections = document.querySelectorAll('.section, .hero');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observerNav = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const id = entry.target.getAttribute('id');
+                    const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' });
+
+        sections.forEach(sec => observerNav.observe(sec));
+
+        // ===== Hamburger Menu =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinksEl = document.getElementById('navLinks');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navLinksEl.classList.toggle('open');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = navLinksEl.classList.contains('open') ? 'hidden' : '';
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        mobileOverlay.addEventListener('click', toggleMenu);
+        navLinksEl.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinksEl.classList.contains('open')) toggleMenu();
+            });
+        });
+
+        // ===== Scroll Reveal =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ===== Skill Bar Animation =====
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.skill-category').forEach(cat => skillObserver.observe(cat));
+
+        // ===== Toggle Difficulty =====
+        function toggleDifficulty(btn) {
+            btn.classList.toggle('active');
+            const content = btn.nextElementSibling;
+            content.classList.toggle('show');
+        }
+
+        // ===== Markdown Rendering =====
+        if (typeof marked !== 'undefined') {
+            marked.setOptions({
+                breaks: true,
+                gfm: true,
+                sanitize: false,
+            });
+            document.querySelectorAll('[data-markdown]').forEach(el => {
+                const raw = el.textContent.trim();
+                el.innerHTML = marked.parse(raw);
+            });
+        }
+
+        // ===== Contact Form =====
+        const DEFAULT_LOCAL_CONTACT_API_URL = 'http://127.0.0.1:5000/api/contact';
+
+        function resolveContactApiCandidates() {
+            if (window.location.protocol === 'file:') {
+                return [DEFAULT_LOCAL_CONTACT_API_URL];
+            }
+
+            const candidates = [new URL('/api/contact', window.location.origin).toString()];
+            if (isLocalDevelopmentHost()) {
+                candidates.push(DEFAULT_LOCAL_CONTACT_API_URL);
+            }
+            return [...new Set(candidates)];
+        }
+
+        async function parseContactResponse(response) {
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                return response.json();
+            }
+
+            const text = (await response.text()).trim();
+            return {
+                error: text || `留言服务返回了 ${response.status} 响应，但内容不是 JSON。`
+            };
+        }
+
+        async function submitContactPayload(payload) {
+            let lastError = null;
+            const candidates = resolveContactApiCandidates();
+
+            for (let index = 0; index < candidates.length; index += 1) {
+                const apiUrl = candidates[index];
+                const hasMoreCandidates = index < candidates.length - 1;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await parseContactResponse(response);
+
+                    if (!response.ok) {
+                        if (hasMoreCandidates && [404, 405, 500, 501, 502, 503, 504].includes(response.status)) {
+                            lastError = new Error('当前页面服务未提供可用的留言接口，已自动切换到下一个候选地址。');
+                            continue;
+                        }
+                        throw new Error(data.error || '留言发送失败，请稍后重试。');
+                    }
+
+                    return data;
+                } catch (error) {
+                    lastError = error;
+                    if (!hasMoreCandidates || !(error instanceof TypeError)) {
+                        break;
+                    }
+                }
+            }
+
+            throw lastError || new Error('留言发送失败，请稍后重试。');
+        }
+
+        function setContactStatus(statusEl, message, type = '') {
+            if (!statusEl) return;
+            statusEl.textContent = message;
+            statusEl.className = `form-status${type ? ` ${type}` : ''}`;
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('.form-submit');
+            const statusEl = document.getElementById('contactFormStatus');
+            const originalText = btn.innerHTML;
+            const payload = {
+                name: form.name.value.trim(),
+                email: form.email.value.trim(),
+                message: form.message.value.trim()
+            };
+
+            if (!payload.name || !payload.email || !payload.message) {
+                setContactStatus(statusEl, '请先填写姓名、邮箱和消息。', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 发送中...';
+            setContactStatus(statusEl, '正在发送留言...', '');
+
+            try {
+                await submitContactPayload(payload);
+                setContactStatus(statusEl, '消息已发送，我会尽快回复。', 'success');
+                form.reset();
+            } catch (error) {
+                const message = error instanceof Error && error.message
+                    ? error.message
+                    : '留言发送失败，请稍后重试或直接通过邮箱联系我。';
+                setContactStatus(statusEl, message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        // ===== Self Chat =====
+        const DEFAULT_LOCAL_SELF_API_URL = 'http://127.0.0.1:5000/api/chat';
+        const DEFAULT_SELF_HEALTH_PATH = '/api/health';
+        const selfMessagesEl = document.getElementById('selfMessages');
+        const selfChatForm = document.getElementById('selfChatForm');
+        const selfChatInput = document.getElementById('selfChatInput');
+        const selfSendBtn = document.getElementById('selfSendBtn');
+
+        const selfUiMessages = [
+            {
+                role: 'assistant',
+                content: 'I am the placeholder digital self for this template. Fill .agents/skills/myself/ and the homepage content with your public profile before publishing.'
+            }
+        ];
+
+        const selfConversationHistory = [];
+        let selfIsSending = false;
+
+        function isLocalDevelopmentHost() {
+            return ['localhost', '127.0.0.1'].includes(window.location.hostname);
+        }
+
+        function normalizeSelfApiUrl(apiUrl) {
+            if (typeof apiUrl !== 'string' || !apiUrl.trim()) {
+                return '';
+            }
+
+            try {
+                return new URL(apiUrl.trim(), window.location.href).toString();
+            } catch (error) {
+                console.warn('Ignoring invalid Self Chat API URL.', error);
+                return '';
+            }
+        }
+
+        function buildSelfHealthUrl(apiUrl) {
+            try {
+                const url = new URL(apiUrl);
+                if (!url.pathname.endsWith('/api/chat')) {
+                    return '';
+                }
+                url.pathname = url.pathname.replace(/\/api\/chat$/, DEFAULT_SELF_HEALTH_PATH);
+                url.search = '';
+                url.hash = '';
+                return url.toString();
+            } catch (error) {
+                console.warn('Unable to infer Self Chat health URL.', error);
+                return '';
+            }
+        }
+
+        function addSelfApiCandidate(candidateMap, apiUrl, source) {
+            const normalizedUrl = normalizeSelfApiUrl(apiUrl);
+            if (!normalizedUrl || candidateMap.has(normalizedUrl)) {
+                return;
+            }
+
+            candidateMap.set(normalizedUrl, {
+                chatUrl: normalizedUrl,
+                healthUrl: buildSelfHealthUrl(normalizedUrl),
+                source
+            });
+        }
+
+        function resolveSelfApiCandidates() {
+            const configuredUrl = typeof window.SELF_API_URL === 'string'
+                ? window.SELF_API_URL.trim()
+                : '';
+            const candidates = new Map();
+
+            if (configuredUrl) {
+                addSelfApiCandidate(candidates, configuredUrl, 'configured');
+            }
+
+            if (window.location.protocol === 'file:') {
+                addSelfApiCandidate(candidates, DEFAULT_LOCAL_SELF_API_URL, 'local-default');
+                return Array.from(candidates.values());
+            }
+
+            const sameOriginUrl = new URL('/api/chat', window.location.origin).toString();
+            addSelfApiCandidate(candidates, sameOriginUrl, 'same-origin');
+
+            if (isLocalDevelopmentHost() || configuredUrl) {
+                addSelfApiCandidate(candidates, DEFAULT_LOCAL_SELF_API_URL, 'local-default');
+            }
+
+            return Array.from(candidates.values());
+        }
+
+        const SELF_API_CANDIDATES = resolveSelfApiCandidates();
+        let selfPreferredApiUrl = SELF_API_CANDIDATES[0]?.chatUrl || DEFAULT_LOCAL_SELF_API_URL;
+
+        function getOrderedSelfApiCandidates() {
+            return [...SELF_API_CANDIDATES].sort((left, right) => {
+                if (left.chatUrl === selfPreferredApiUrl) {
+                    return -1;
+                }
+
+                if (right.chatUrl === selfPreferredApiUrl) {
+                    return 1;
+                }
+
+                return 0;
+            });
+        }
+
+        async function parseSelfResponse(response) {
+            const contentType = response.headers.get('content-type') || '';
+
+            if (contentType.includes('application/json')) {
+                return response.json();
+            }
+
+            const text = (await response.text()).trim();
+            return {
+                error: text || `Chat service returned status ${response.status}, but the response was not JSON.`
+            };
+        }
+
+        function shouldRetryWithNextApi(response, candidate, hasMoreCandidates) {
+            if (!hasMoreCandidates) {
+                return false;
+            }
+
+            if (candidate.chatUrl === DEFAULT_LOCAL_SELF_API_URL) {
+                return false;
+            }
+
+            if (isLocalDevelopmentHost()) {
+                return [404, 405, 500, 501, 502, 503, 504].includes(response.status);
+            }
+
+            return candidate.source === 'configured' && [404, 405, 500, 502, 503, 504].includes(response.status);
+        }
+
+        function shouldRetryAfterError(error, candidate, hasMoreCandidates) {
+            if (!hasMoreCandidates) {
+                return false;
+            }
+
+            if (error instanceof TypeError) {
+                return isLocalDevelopmentHost() || candidate.source === 'configured';
+            }
+
+            return false;
+        }
+
+        async function probeSelfApiCandidate(candidate) {
+            if (!candidate.healthUrl) {
+                return false;
+            }
+
+            try {
+                const response = await fetch(candidate.healthUrl, {
+                    method: 'GET',
+                    cache: 'no-store'
+                });
+
+                if (!response.ok) {
+                    return false;
+                }
+
+                const data = await parseSelfResponse(response);
+                return data && data.status === 'ok';
+            } catch (error) {
+                return false;
+            }
+        }
+
+        async function warmupSelfApi() {
+            const orderedCandidates = getOrderedSelfApiCandidates();
+
+            for (const candidate of orderedCandidates) {
+                const healthy = await probeSelfApiCandidate(candidate);
+                if (healthy) {
+                    selfPreferredApiUrl = candidate.chatUrl;
+                    return;
+                }
+            }
+        }
+
+        async function requestSelfReply(payload) {
+            let lastError = null;
+            const orderedCandidates = getOrderedSelfApiCandidates();
+
+            for (let index = 0; index < orderedCandidates.length; index += 1) {
+                const candidate = orderedCandidates[index];
+                const hasMoreCandidates = index < orderedCandidates.length - 1;
+
+                try {
+                    const response = await fetch(candidate.chatUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await parseSelfResponse(response);
+
+                    if (!response.ok) {
+                        if (shouldRetryWithNextApi(response, candidate, hasMoreCandidates)) {
+                            lastError = new Error('The current page did not expose a working Self Chat API, so the next candidate URL was tried.');
+                            continue;
+                        }
+
+                        throw new Error(data.error || 'Chat service is temporarily unavailable.');
+                    }
+
+                    if (!data.reply || typeof data.reply !== 'string') {
+                        throw new Error('Chat service returned an invalid response. Please try again later.');
+                    }
+
+                    selfPreferredApiUrl = candidate.chatUrl;
+                    return data.reply;
+                } catch (error) {
+                    lastError = error;
+
+                    if (!shouldRetryAfterError(error, candidate, hasMoreCandidates)) {
+                        break;
+                    }
+                }
+            }
+
+            throw lastError || new Error('Request failed. Please try again later.');
+        }
+
+        function buildSelfRequestError(error) {
+            if (error instanceof TypeError) {
+                return 'Unable to connect to Self Chat. Confirm the backend is running, or set window.SELF_API_URL to the correct API URL.';
+            }
+
+            if (error instanceof Error && error.message) {
+                return error.message;
+            }
+
+            return 'Request failed. Please try again later.';
+        }
+
+        function renderSelfMessages() {
+            selfMessagesEl.innerHTML = '';
+
+            selfUiMessages.forEach(message => {
+                const item = document.createElement('div');
+                item.className = `chat-message ${message.role}${message.error ? ' error' : ''}`;
+
+                const icon = document.createElement('div');
+                icon.className = 'chat-message-icon';
+                icon.innerHTML = message.role === 'assistant'
+                    ? '<i class="fas fa-sparkles"></i>'
+                    : '<i class="fas fa-user"></i>';
+
+                const bubble = document.createElement('div');
+                bubble.className = 'chat-message-bubble';
+
+                if (message.typing) {
+                    bubble.innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
+                } else {
+                    bubble.textContent = message.content;
+                }
+
+                item.appendChild(icon);
+                item.appendChild(bubble);
+                selfMessagesEl.appendChild(item);
+            });
+
+            selfMessagesEl.scrollTop = selfMessagesEl.scrollHeight;
+        }
+
+        function fillExamplePrompt(text) {
+            selfChatInput.value = text;
+            selfChatInput.focus();
+        }
+
+        async function sendSelfMessage(event) {
+            event.preventDefault();
+
+            const content = selfChatInput.value.trim();
+            if (!content || selfIsSending) {
+                return;
+            }
+
+            selfIsSending = true;
+            selfSendBtn.disabled = true;
+            selfSendBtn.textContent = 'Thinking...';
+
+            selfConversationHistory.push({ role: 'user', content });
+            selfUiMessages.push({ role: 'user', content });
+            selfUiMessages.push({ role: 'assistant', content: '', typing: true });
+            selfChatInput.value = '';
+            renderSelfMessages();
+
+            try {
+                const reply = await requestSelfReply({
+                    messages: selfConversationHistory
+                });
+                selfUiMessages.pop();
+
+                selfConversationHistory.push({ role: 'assistant', content: reply });
+                selfUiMessages.push({ role: 'assistant', content: reply });
+            } catch (error) {
+                selfUiMessages.pop();
+                selfUiMessages.push({
+                    role: 'assistant',
+                    content: buildSelfRequestError(error),
+                    error: true
+                });
+            } finally {
+                selfIsSending = false;
+                selfSendBtn.disabled = false;
+                selfSendBtn.textContent = 'Send';
+                renderSelfMessages();
+            }
+        }
+
+        if (selfChatForm && selfChatInput && selfMessagesEl) {
+            selfChatForm.addEventListener('submit', sendSelfMessage);
+            renderSelfMessages();
+            warmupSelfApi();
+        }
+    </script>
+</body>
+</html>

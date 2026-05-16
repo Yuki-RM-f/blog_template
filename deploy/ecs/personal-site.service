@@ -1,0 +1,18 @@
+[Unit]
+Description=Personal Site Flask service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/personal-site
+EnvironmentFile=/var/www/personal-site/deploy/ecs/personal-site.env
+ExecStart=/var/www/personal-site/.venv/bin/gunicorn --config /var/www/personal-site/deploy/ecs/gunicorn.conf.py server.app:app
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

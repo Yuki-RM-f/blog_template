@@ -1,0 +1,37 @@
+{
+  "name": "Your Name",
+  "slug": "myself",
+  "created_at": "2026-05-16T00:00:00+08:00",
+  "updated_at": "2026-05-16T00:00:00+08:00",
+  "version": "v1",
+  "profile": {
+    "age": "your age",
+    "occupation": "your role or study focus",
+    "city": "your city",
+    "gender": "",
+    "mbti": "",
+    "zodiac": ""
+  },
+  "tags": {
+    "personality": [
+      "direct",
+      "curious",
+      "practical"
+    ],
+    "professional": [
+      "portfolio",
+      "projects",
+      "learning"
+    ],
+    "lifestyle": [
+      "reading",
+      "travel",
+      "creative work"
+    ]
+  },
+  "impression": "A neutral example persona for a personal website and digital-self chat template.",
+  "memory_sources": [
+    "profile.example.md"
+  ],
+  "corrections_count": 0
+}

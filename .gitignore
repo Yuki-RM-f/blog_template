@@ -1,0 +1,20 @@
+server/.env
+server/.env.local
+server/.runtime/
+deploy/ecs/personal-site.env
+
+# Local personal source material. Keep public examples tracked instead.
+personal/
+private/
+raw/
+memories/
+*.pdf
+*.docx
+*.xlsx
+*.key
+*.pem
+*.log
+*resume*
+*Resume*
+*resume-private*
+*profile-private*
